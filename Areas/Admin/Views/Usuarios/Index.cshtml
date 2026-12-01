@@ -1,0 +1,31 @@
+@model List<Usuario>
+@{
+    ViewData["Title"] = "Usuários";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Usuários</h1>
+    <a class="btn btn-primary" asp-action="Criar">Novo usuário</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Situação</th><th class="text-end">Ações</th></tr></thead>
+        <tbody>
+            @foreach (var usuario in Model)
+            {
+                <tr>
+                    <td>@usuario.Nome</td>
+                    <td>@usuario.Email</td>
+                    <td>@usuario.Perfil</td>
+                    <td><span class="badge @(usuario.Ativo ? "bg-success" : "bg-secondary")">@(usuario.Ativo ? "Ativo" : "Inativo")</span></td>
+                    <td class="text-end text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" asp-action="Detalhes" asp-route-id="@usuario.Id">Ver</a>
+                        <a class="btn btn-sm btn-outline-secondary" asp-action="Editar" asp-route-id="@usuario.Id">Editar</a>
+                        <a class="btn btn-sm btn-outline-danger" asp-action="Excluir" asp-route-id="@usuario.Id">Excluir</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

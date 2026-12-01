@@ -1,0 +1,23 @@
+@model Categoria
+@{
+    ViewData["Title"] = "Excluir categoria";
+}
+
+<h1 class="h3 mb-3">Excluir categoria</h1>
+
+@if (Model.TotalProdutos > 0)
+{
+    <div class="alert alert-warning">
+        A categoria <strong>@Model.Nome</strong> tem @Model.TotalProdutos produto(s) vinculado(s).
+        Mova ou exclua esses produtos antes de excluí-la.
+    </div>
+    <a class="btn btn-outline-secondary" asp-action="Index">Voltar</a>
+}
+else
+{
+    <p>Confirma a exclusão da categoria <strong>@Model.Nome</strong>? Esta ação não pode ser desfeita.</p>
+    <form asp-action="Excluir" asp-route-id="@Model.Id" method="post">
+        <button type="submit" class="btn btn-danger">Excluir</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
+    </form>
+}

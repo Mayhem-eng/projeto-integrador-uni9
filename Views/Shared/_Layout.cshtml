@@ -1,0 +1,127 @@
+@inject CarrinhoService Carrinho
+@{
+    var sessao = Context.Session;
+    var nomeUsuario = sessao.ObterUsuarioNome();
+    var admin = sessao.EhAdministrador();
+    var area = ViewContext.RouteData.Values["area"]?.ToString();
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var itensCarrinho = Carrinho.QuantidadeTotal();
+}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Pizzaria</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-pizzaria">
+            <div class="container">
+                <a class="navbar-brand fw-bold" asp-area="" asp-controller="Home" asp-action="Index">🍕 Pizzaria do Morro</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                        aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div id="menu" class="collapse navbar-collapse">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Cardápio</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Carrinho" asp-action="Index">
+                                Carrinho
+                                @if (itensCarrinho > 0)
+                                {
+                                    <span class="badge rounded-pill bg-warning text-dark">@itensCarrinho</span>
+                                }
+                            </a>
+                        </li>
+                        @if (nomeUsuario is not null)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Conta" asp-action="MeusPedidos">Meus pedidos</a>
+                            </li>
+                        }
+                        @if (admin)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="Admin" asp-controller="Painel" asp-action="Index">Painel administrativo</a>
+                            </li>
+                        }
+                    </ul>
+                    <ul class="navbar-nav align-items-lg-center">
+                        @if (nomeUsuario is null)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Conta" asp-action="Login">Entrar</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Conta" asp-action="Cadastro">Cadastrar</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <span class="navbar-text me-lg-3">Olá, @nomeUsuario</span>
+                            </li>
+                            <li class="nav-item">
+                                <form asp-area="" asp-controller="Conta" asp-action="Sair" method="post">
+                                    <button type="submit" class="btn btn-outline-light btn-sm">Sair</button>
+                                </form>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        @if (area == "Admin")
+        {
+            <div class="admin-menu border-bottom">
+                <div class="container">
+                    <ul class="nav nav-pills py-2">
+                        @foreach (var (rota, titulo) in new[] { ("Painel", "Resumo"), ("Pedidos", "Pedidos"),
+                                     ("Produtos", "Produtos"), ("Categorias", "Categorias"), ("Usuarios", "Usuários") })
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @(controller == rota ? "active" : "")"
+                                   asp-area="Admin" asp-controller="@rota" asp-action="Index">@titulo</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        }
+    </header>
+
+    <div class="container flex-grow-1 py-4">
+        @if (TempData["Sucesso"] is string sucesso)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @sucesso
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+            </div>
+        }
+        @if (TempData["Erro"] is string erro)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @erro
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+            </div>
+        }
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top py-3 text-muted">
+        <div class="container small">&copy; @DateTime.Now.Year - Pizzaria do Morro - Projeto Integrador</div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

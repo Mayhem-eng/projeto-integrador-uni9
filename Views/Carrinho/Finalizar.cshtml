@@ -1,0 +1,100 @@
+@model CheckoutViewModel
+@{
+    ViewData["Title"] = "Finalizar pedido";
+}
+
+<h1 class="h3 mb-3">Finalizar pedido</h1>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <form asp-action="Finalizar" method="post" class="envio-unico">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+            <input type="hidden" name="TotalExibido"
+                   value="@Model.TotalExibido.ToString(System.Globalization.CultureInfo.InvariantCulture)" />
+
+            <div class="row g-3">
+                <div class="col-md-7">
+                    <label asp-for="NomeCliente" class="form-label"></label>
+                    <input asp-for="NomeCliente" class="form-control" />
+                    <span asp-validation-for="NomeCliente" class="text-danger small"></span>
+                </div>
+                <div class="col-md-5">
+                    <label asp-for="Telefone" class="form-label"></label>
+                    <input asp-for="Telefone" class="form-control" type="tel" placeholder="(11) 90000-0000" />
+                    <span asp-validation-for="Telefone" class="text-danger small"></span>
+                </div>
+                <div class="col-md-9">
+                    <label asp-for="Endereco" class="form-label"></label>
+                    <input asp-for="Endereco" class="form-control" />
+                    <span asp-validation-for="Endereco" class="text-danger small"></span>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="Numero" class="form-label"></label>
+                    <input asp-for="Numero" class="form-control" />
+                    <span asp-validation-for="Numero" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Complemento" class="form-label"></label>
+                    <input asp-for="Complemento" class="form-control" />
+                    <span asp-validation-for="Complemento" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Bairro" class="form-label"></label>
+                    <input asp-for="Bairro" class="form-control" />
+                    <span asp-validation-for="Bairro" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="FormaPagamento" class="form-label"></label>
+                    <select asp-for="FormaPagamento" class="form-select">
+                        <option value="">Selecione...</option>
+                        @foreach (var forma in Enum.GetValues<FormaPagamento>())
+                        {
+                            <option value="@forma" selected="@(Model.FormaPagamento == forma)">@forma.Texto()</option>
+                        }
+                    </select>
+                    <span asp-validation-for="FormaPagamento" class="text-danger small"></span>
+                    <div class="form-text">O pagamento é feito na entrega.</div>
+                </div>
+                <div class="col-md-6" id="grupo-troco">
+                    <label asp-for="TrocoPara" class="form-label"></label>
+                    <input asp-for="TrocoPara" class="form-control" type="text" inputmode="decimal"
+                           placeholder="Deixe em branco se não precisar" />
+                    <span asp-validation-for="TrocoPara" class="text-danger small"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Observacao" class="form-label"></label>
+                    <textarea asp-for="Observacao" class="form-control" rows="2"
+                              placeholder="Ex.: sem cebola"></textarea>
+                    <span asp-validation-for="Observacao" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-primary btn-lg">Confirmar pedido</button>
+                <a class="btn btn-outline-secondary btn-lg" asp-action="Index">Voltar ao carrinho</a>
+            </div>
+        </form>
+    </div>
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">Resumo</div>
+            <ul class="list-group list-group-flush">
+                @foreach (var item in Model.Carrinho.Itens)
+                {
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>@item.Quantidade× @item.Produto.Nome</span>
+                        <span>@item.Subtotal.Moeda()</span>
+                    </li>
+                }
+                <li class="list-group-item d-flex justify-content-between fw-bold">
+                    <span>Total</span>
+                    <span>@Model.Carrinho.Total.Moeda()</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

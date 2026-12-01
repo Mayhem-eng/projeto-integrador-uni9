@@ -1,0 +1,14 @@
+@model Pedido
+@{
+    ViewData["Title"] = "Excluir pedido";
+}
+
+<h1 class="h3 mb-3">Excluir pedido #@Model.Id</h1>
+<div class="alert alert-warning">
+    O pedido e seus itens serão apagados definitivamente. Se quiser manter o histórico, prefira cancelar.
+</div>
+<partial name="_ResumoPedido" model="Model" />
+<form asp-action="Excluir" asp-route-id="@Model.Id" method="post" class="mt-3">
+    <button type="submit" class="btn btn-danger">Excluir definitivamente</button>
+    <a class="btn btn-outline-secondary" asp-action="Detalhes" asp-route-id="@Model.Id">Cancelar</a>
+</form>

@@ -1,0 +1,16 @@
+@model Produto
+<div class="row g-3 mb-3">
+    <div class="col-md-4">
+        <div class="card overflow-hidden"><partial name="_ImagemProduto" model="Model" /></div>
+    </div>
+    <dl class="col-md-8 row">
+        <dt class="col-sm-3">Nome</dt><dd class="col-sm-9">@Model.Nome</dd>
+        <dt class="col-sm-3">Descrição</dt><dd class="col-sm-9">@Model.Descricao</dd>
+        <dt class="col-sm-3">Preço</dt><dd class="col-sm-9">@Model.Preco.Moeda()</dd>
+        <dt class="col-sm-3">Tamanho</dt><dd class="col-sm-9">@Model.Tamanho</dd>
+        <dt class="col-sm-3">Categoria</dt><dd class="col-sm-9">@Model.CategoriaNome</dd>
+        <dt class="col-sm-3">Imagem</dt><dd class="col-sm-9"><code>@Model.CaminhoImagem</code></dd>
+        <dt class="col-sm-3">Situação</dt><dd class="col-sm-9">@(Model.Ativo ? "Ativo" : "Inativo")</dd>
+        <dt class="col-sm-3">Destaque</dt><dd class="col-sm-9">@(Model.Destaque ? "Sim" : "Não")</dd>
+    </dl>
+</div>

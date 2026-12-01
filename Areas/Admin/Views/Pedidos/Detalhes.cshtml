@@ -1,0 +1,28 @@
+@model Pedido
+@{
+    ViewData["Title"] = $"Pedido #{Model.Id}";
+}
+
+<h1 class="h3">Pedido #@Model.Id <span class="badge @Model.Status.Cor()">@Model.Status.Texto()</span></h1>
+<p class="text-muted">Criado em @Model.CriadoEm.DataHora() · Atualizado em @Model.AtualizadoEm.DataHora()</p>
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+    @if (Model.ProximoStatus is { } proximo)
+    {
+        <form asp-action="Avancar" asp-route-id="@Model.Id" method="post" class="envio-unico">
+            <input type="hidden" name="statusAtual" value="@Model.Status" />
+            <button type="submit" class="btn btn-success">Marcar como “@proximo.Texto()”</button>
+        </form>
+    }
+    @if (Model.PodeCancelar)
+    {
+        <form asp-action="Cancelar" asp-route-id="@Model.Id" method="post"
+              data-confirmar="Cancelar o pedido #@Model.Id?">
+            <button type="submit" class="btn btn-warning">Cancelar pedido</button>
+        </form>
+    }
+    <a class="btn btn-outline-danger" asp-action="Excluir" asp-route-id="@Model.Id">Excluir</a>
+    <a class="btn btn-outline-secondary" asp-action="Index">Voltar</a>
+</div>
+
+<partial name="_ResumoPedido" model="Model" />

@@ -1,0 +1,63 @@
+@model Carrinho
+@{
+    ViewData["Title"] = "Carrinho";
+}
+
+<h1 class="h3 mb-3">Seu carrinho</h1>
+
+@if (Model.Vazio)
+{
+    <p>O carrinho está vazio.</p>
+    <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Ver cardápio</a>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr><th>Produto</th><th>Preço</th><th>Quantidade</th><th>Subtotal</th><th></th></tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Itens)
+                {
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="miniatura"><partial name="_ImagemProduto" model="item.Produto" /></div>
+                                <div>
+                                    <strong>@item.Produto.Nome</strong><br />
+                                    <span class="small text-muted">@item.Produto.Tamanho</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>@item.Produto.Preco.Moeda()</td>
+                        <td>
+                            <form asp-action="Atualizar" method="post" class="d-flex gap-2">
+                                <input type="hidden" name="produtoId" value="@item.Produto.Id" />
+                                <input type="number" name="quantidade" value="@item.Quantidade" min="1"
+                                       max="@CarrinhoService.QuantidadeMaxima" required
+                                       class="form-control form-control-sm campo-quantidade"
+                                       aria-label="Quantidade de @item.Produto.Nome" />
+                                <button type="submit" class="btn btn-sm btn-outline-secondary">Atualizar</button>
+                            </form>
+                        </td>
+                        <td>@item.Subtotal.Moeda()</td>
+                        <td>
+                            <form asp-action="Remover" method="post">
+                                <input type="hidden" name="produtoId" value="@item.Produto.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Remover</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <a class="btn btn-outline-secondary" asp-controller="Home" asp-action="Index">Continuar comprando</a>
+        <div class="d-flex align-items-center gap-3">
+            <span class="fs-4">Total: <strong class="preco">@Model.Total.Moeda()</strong></span>
+            <a class="btn btn-primary btn-lg" asp-action="Finalizar">Finalizar pedido</a>
+        </div>
+    </div>
+}

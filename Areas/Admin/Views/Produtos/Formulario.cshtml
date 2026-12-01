@@ -1,0 +1,68 @@
+@model Produto
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    var novo = Model.Id == 0;
+    ViewData["Title"] = novo ? "Novo produto" : "Editar produto";
+    var categorias = (SelectList)ViewData["Categorias"]!;
+}
+
+<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+
+<form asp-action="@(novo ? "Criar" : "Editar")" asp-route-id="@(novo ? null : Model.Id)" method="post" class="col-lg-8">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <div class="row g-3">
+        <div class="col-md-8">
+            <label asp-for="Nome" class="form-label"></label>
+            <input asp-for="Nome" class="form-control" />
+            <span asp-validation-for="Nome" class="text-danger small"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Preco" class="form-label"></label>
+            <input asp-for="Preco" class="form-control" type="text" inputmode="decimal" placeholder="49,90" />
+            <span asp-validation-for="Preco" class="text-danger small"></span>
+        </div>
+        <div class="col-12">
+            <label asp-for="Descricao" class="form-label"></label>
+            <textarea asp-for="Descricao" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="Descricao" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="CategoriaId" class="form-label"></label>
+            <select asp-for="CategoriaId" class="form-select" asp-items="categorias">
+                <option value="">Selecione...</option>
+            </select>
+            <span asp-validation-for="CategoriaId" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Tamanho" class="form-label"></label>
+            <select asp-for="Tamanho" class="form-select" asp-items="@(new SelectList(Produto.Tamanhos))">
+                <option value="">Selecione...</option>
+            </select>
+            <span asp-validation-for="Tamanho" class="text-danger small"></span>
+        </div>
+        <div class="col-12">
+            <label asp-for="CaminhoImagem" class="form-label"></label>
+            <input asp-for="CaminhoImagem" class="form-control" placeholder="/images/pizzas/nome-do-sabor.jpg" />
+            <span asp-validation-for="CaminhoImagem" class="text-danger small"></span>
+            <div class="form-text">Cole o arquivo correspondente dentro de wwwroot/images.</div>
+        </div>
+        <div class="col-12">
+            <div class="form-check form-check-inline">
+                <input asp-for="Ativo" class="form-check-input" />
+                <label asp-for="Ativo" class="form-check-label"></label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input asp-for="Destaque" class="form-check-input" />
+                <label asp-for="Destaque" class="form-check-label"></label>
+            </div>
+        </div>
+    </div>
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

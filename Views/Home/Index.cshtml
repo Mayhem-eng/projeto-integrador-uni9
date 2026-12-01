@@ -1,0 +1,48 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Cardápio";
+}
+
+<section class="chamada rounded-3 p-4 p-md-5 mb-4 text-white">
+    <h1 class="fw-bold">Pizza quentinha na sua porta</h1>
+    <p class="mb-0">Escolha seus sabores, monte o pedido e receba em casa.</p>
+</section>
+
+@if (Model.Destaques.Count > 0)
+{
+    <h2 class="h4 mb-3">⭐ Destaques</h2>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 mb-5">
+        @foreach (var produto in Model.Destaques)
+        {
+            <div class="col"><partial name="_CartaoProduto" model="produto" /></div>
+        }
+    </div>
+}
+
+<h2 class="h4 mb-3" id="cardapio">Cardápio</h2>
+<div class="d-flex flex-wrap gap-2 mb-4">
+    <a class="btn @(Model.CategoriaSelecionada is null ? "btn-primary" : "btn-outline-primary")"
+       asp-controller="Home" asp-action="Index" asp-fragment="cardapio">Todos</a>
+    @foreach (var categoria in Model.Categorias)
+    {
+        <a class="btn @(Model.CategoriaSelecionada == categoria.Id ? "btn-primary" : "btn-outline-primary")"
+           asp-controller="Home" asp-action="Index" asp-route-categoriaId="@categoria.Id"
+           asp-fragment="cardapio">@categoria.Nome</a>
+    }
+</div>
+
+@if (Model.Cardapio.Count == 0)
+{
+    <p class="text-muted">Nenhum produto disponível nesta categoria no momento.</p>
+}
+
+@foreach (var grupo in Model.Cardapio.GroupBy(p => p.CategoriaNome))
+{
+    <h3 class="h5 border-bottom pb-2 mb-3">@grupo.Key</h3>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 mb-4">
+        @foreach (var produto in grupo)
+        {
+            <div class="col"><partial name="_CartaoProduto" model="produto" /></div>
+        }
+    </div>
+}

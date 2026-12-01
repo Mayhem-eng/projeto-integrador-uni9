@@ -1,0 +1,13 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Erro";
+}
+
+<h1 class="text-danger">Algo deu errado</h1>
+<p>Não foi possível concluir a sua solicitação. Tente novamente em instantes.</p>
+
+@if (Model.ShowRequestId)
+{
+    <p><strong>Código:</strong> <code>@Model.RequestId</code></p>
+}
+<a class="btn btn-primary" asp-area="" asp-controller="Home" asp-action="Index">Voltar ao cardápio</a>

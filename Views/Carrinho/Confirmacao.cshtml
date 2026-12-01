@@ -1,0 +1,16 @@
+@model Pedido
+@{
+    ViewData["Title"] = "Pedido confirmado";
+}
+
+<div class="alert alert-success">
+    <h1 class="h4 alert-heading">Pedido #@Model.Id registrado!</h1>
+    <p class="mb-0">
+        Feito em @Model.CriadoEm.DataHora() ·
+        Status atual: <span class="badge @Model.Status.Cor()">@Model.Status.Texto()</span>
+    </p>
+</div>
+
+<partial name="_ResumoPedido" model="Model" />
+
+<a class="btn btn-primary mt-3" asp-controller="Home" asp-action="Index">Voltar ao cardápio</a>

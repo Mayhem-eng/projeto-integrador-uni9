@@ -1,0 +1,14 @@
+@model Usuario
+@{
+    ViewData["Title"] = "Excluir usuário";
+}
+
+<h1 class="h3 mb-3">Excluir usuário</h1>
+<div class="alert alert-warning">
+    Esta ação não pode ser desfeita. Os pedidos feitos por esta pessoa continuam registrados.
+</div>
+<partial name="_Dados" model="Model" />
+<form asp-action="Excluir" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Excluir</button>
+    <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
+</form>

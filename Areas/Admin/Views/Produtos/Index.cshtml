@@ -1,0 +1,60 @@
+@model List<Produto>
+@{
+    ViewData["Title"] = "Produtos";
+    var categorias = (SelectList)ViewData["Categorias"]!;
+}
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Produtos / Pizzas</h1>
+    <a class="btn btn-primary" asp-action="Criar">Novo produto</a>
+</div>
+
+<form method="get" asp-action="Index" class="row g-2 mb-3">
+    <div class="col-sm-5">
+        <input type="search" name="busca" value="@ViewData["Busca"]" class="form-control" placeholder="Buscar por nome" aria-label="Buscar por nome" />
+    </div>
+    <div class="col-sm-4">
+        <select name="categoriaId" class="form-select" asp-items="categorias" aria-label="Categoria">
+            <option value="">Todas as categorias</option>
+        </select>
+    </div>
+    <div class="col-sm-3">
+        <button type="submit" class="btn btn-outline-primary">Consultar</button>
+        <a class="btn btn-link" asp-action="Index">Limpar</a>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead><tr><th>Imagem</th><th>Nome</th><th>Categoria</th><th>Tamanho</th><th>Preço</th><th>Situação</th><th class="text-end">Ações</th></tr></thead>
+        <tbody>
+            @foreach (var produto in Model)
+            {
+                <tr>
+                    <td><div class="miniatura"><partial name="_ImagemProduto" model="produto" /></div></td>
+                    <td>
+                        @produto.Nome
+                        @if (produto.Destaque)
+                        {
+                            <span title="Destaque">⭐</span>
+                        }
+                    </td>
+                    <td>@produto.CategoriaNome</td>
+                    <td>@produto.Tamanho</td>
+                    <td class="text-nowrap">@produto.Preco.Moeda()</td>
+                    <td><span class="badge @(produto.Ativo ? "bg-success" : "bg-secondary")">@(produto.Ativo ? "Ativo" : "Inativo")</span></td>
+                    <td class="text-end text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" asp-action="Detalhes" asp-route-id="@produto.Id">Ver</a>
+                        <a class="btn btn-sm btn-outline-secondary" asp-action="Editar" asp-route-id="@produto.Id">Editar</a>
+                        <a class="btn btn-sm btn-outline-danger" asp-action="Excluir" asp-route-id="@produto.Id">Excluir</a>
+                    </td>
+                </tr>
+            }
+            @if (Model.Count == 0)
+            {
+                <tr><td colspan="7" class="text-muted">Nenhum produto encontrado.</td></tr>
+            }
+        </tbody>
+    </table>
+</div>

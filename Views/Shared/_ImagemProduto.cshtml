@@ -1,0 +1,6 @@
+@model Produto
+@* Se o arquivo ainda não existir, o onerror troca a imagem por um quadro cinza (ver site.css). *@
+<div class="foto-produto">
+    <img src="@Url.Content("~" + Model.CaminhoImagem)" alt="@Model.Nome" loading="lazy"
+         onerror="this.onerror=null; this.parentElement.classList.add('sem-foto'); this.remove();" />
+</div>

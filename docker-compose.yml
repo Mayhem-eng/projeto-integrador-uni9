@@ -1,0 +1,46 @@
+name: pizzaria
+
+services:
+  db:
+    image: mysql:8.4
+    container_name: pizzaria-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: pizzaria
+      MYSQL_USER: pizzaria
+      MYSQL_PASSWORD: pizzaria123
+    ports:
+      # Porta padrão do MySQL, acessível apenas pela própria máquina.
+      # Se a 3306 já estiver em uso, troque para "127.0.0.1:3307:3306" e ajuste a ConnectionString.
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - mysql_dados:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  # Opcional: sobe também a aplicação -> docker compose --profile app up -d --build
+  app:
+    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pizzaria-app
+    restart: unless-stopped
+    environment:
+      ConnectionStrings__PizzariaDb: "Server=db;Port=3306;Database=pizzaria;User ID=pizzaria;Password=pizzaria123;"
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      # Imagens coladas na pasta aparecem sem precisar reconstruir o container
+      - ./wwwroot/images:/app/wwwroot/images:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  mysql_dados:

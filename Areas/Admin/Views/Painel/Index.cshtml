@@ -1,0 +1,21 @@
+@model Pizzaria.Data.ResumoPedidos
+@{
+    ViewData["Title"] = "Painel";
+}
+
+<h1 class="h3 mb-3">Resumo dos pedidos</h1>
+
+<div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 mb-4">
+    @foreach (var status in Enum.GetValues<StatusPedido>())
+    {
+        <div class="col">
+            <a class="card text-center text-decoration-none h-100" asp-controller="Pedidos" asp-action="Index" asp-route-status="@status">
+                <div class="card-body">
+                    <div class="display-6">@Model.Quantidade(status)</div>
+                    <span class="badge @status.Cor()">@status.Texto()</span>
+                </div>
+            </a>
+        </div>
+    }
+</div>
+<p class="fs-5">Total em pedidos entregues: <strong>@Model.TotalEntregue.Moeda()</strong></p>
